@@ -1,0 +1,274 @@
+:root {
+    --bg-dark: #0f172a; /* Slate 900 */
+    --text-main: #f8fafc; /* Slate 50 */
+    --text-muted: #94a3b8; /* Slate 400 */
+    --book-primary: #22c55e; /* Green 500 */
+    --movie-primary: #ef4444; /* Red 500 */
+    --series-primary: #f97316; /* Orange 500 */
+    --person-primary: #8b5cf6; /* Violet 500 */
+    --mention-link: #06b6d4; /* Cyan 500 */
+    --adaptation-link: #f43f5e; /* Rose 500 */
+    --director-link: #eab308; /* Yellow 500 */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    user-select: none;
+}
+
+#3d-graph {
+    width: 100vw;
+    height: 100vh;
+}
+
+#info-panel {
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    width: 320px;
+    z-index: 10;
+}
+
+.title {
+    margin: 0 0 8px 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--book-primary), var(--movie-primary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    margin: 0 0 24px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Node Details Card */
+.details-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 24px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+}
+
+.badge.book {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--book-primary);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge.movie {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--movie-primary);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge.series {
+    background: rgba(249, 115, 22, 0.15);
+    color: var(--series-primary);
+    border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.badge.person {
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--person-primary);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+#node-name {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#node-desc {
+    font-size: 14px;
+    color: #cbd5e1; /* Slate 300 */
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+}
+
+.meta-info {
+    font-size: 13px;
+    color: #f1f5f9;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.meta-info strong {
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-right: 6px;
+}
+
+/* Connections List */
+.connections-container {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.connections-container h3 {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.connections-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+/* Scrollbar styles for list */
+.connections-list::-webkit-scrollbar {
+    width: 4px;
+}
+.connections-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+.connections-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.connection-item {
+    font-size: 12px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background-color 0.2s;
+}
+
+.connection-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.connection-relation {
+    font-size: 10px;
+    color: var(--mention-link);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.connection-target {
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.footer-note {
+    margin: 24px 0 0 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Legend Panel */
+#legend-panel {
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+    z-index: 10;
+    width: 200px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.legend-title {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.legend-section h4 {
+    margin: 10px 0 6px 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.legend-color {
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.legend-color.node {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.legend-color.node.book { background-color: var(--book-primary); box-shadow: 0 0 6px var(--book-primary); }
+.legend-color.node.movie { background-color: var(--movie-primary); box-shadow: 0 0 6px var(--movie-primary); }
+.legend-color.node.series { background-color: var(--series-primary); box-shadow: 0 0 6px var(--series-primary); }
+.legend-color.node.person { background-color: var(--person-primary); box-shadow: 0 0 6px var(--person-primary); }
+
+.legend-color.link {
+    width: 16px;
+    height: 3px;
+    border-radius: 1.5px;
+}
+
+.legend-color.link.mention { background-color: var(--mention-link); }
+.legend-color.link.adaptation { background-color: var(--adaptation-link); }
+.legend-color.link.director { background-color: var(--director-link); }

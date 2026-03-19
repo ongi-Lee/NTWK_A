@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Universe Network: Books & Movies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Three.js (r128) -->
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <!-- Three-SpriteText -->
+    <script src="https://unpkg.com/three-spritetext@1.6.5/dist/three-spritetext.min.js"></script>
+    <!-- 3D-Force-Graph library -->
+    <script src="https://unpkg.com/3d-force-graph@1.70.5/dist/3d-force-graph.min.js"></script>
+</head>
+
+<body>
+    <div id="3d-graph"></div>
+
+    <!-- UI Info Container (No Background) -->
+    <div id="info-panel">
+        <h1 class="title">Universe Network</h1>
+        <p class="subtitle">도서와 영화의 흥미로운 연결망을 시각적으로 탐색하세요.</p>
+
+        <div id="node-details" class="details-card hidden">
+            <div id="node-type" class="badge">도서</div>
+            <h2 id="node-name">도서 이름</h2>
+            <p id="node-desc">상세 설명이 여기에 표시됩니다.</p>
+            <div id="node-meta" class="meta-info"></div>
+
+            <div id="node-connections-container" class="connections-container hidden">
+                <h3>연결된 노드</h3>
+                <ul id="node-connections" class="connections-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legend Panel -->
+    <div id="legend-panel">
+        <h3 class="legend-title">범례</h3>
+        <div class="legend-section">
+            <h4>노드 (유형)</h4>
+            <div class="legend-item"><span class="legend-color node book"></span> 도서</div>
+            <div class="legend-item"><span class="legend-color node movie"></span> 영화</div>
+            <div class="legend-item"><span class="legend-color node series"></span> 시리즈</div>
+            <div class="legend-item"><span class="legend-color node person"></span> 인물</div>
+        </div>
+        <div class="legend-section">
+            <h4>연결선 (관계)</h4>
+            <div class="legend-item"><span class="legend-color link mention"></span> 언급 / 세계관 공유</div>
+            <div class="legend-item"><span class="legend-color link adaptation"></span> 원작 바탕 / 각색</div>
+            <div class="legend-item"><span class="legend-color link director"></span> 같은 감독 / 제작</div>
+        </div>
+    </div>
+
+    <!-- Main Logic -->
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
